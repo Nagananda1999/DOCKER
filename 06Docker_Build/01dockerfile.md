@@ -2,7 +2,7 @@
 
 A **Dockerfile** is a text document that contains all the commands a user could call on the command line to assemble an image. Docker can build images automatically by reading the instructions from a Dockerfile.
 
-## Basic Example
+## 1. Basic Example
 
 ```dockerfile
 FROM python:3.11-slim
@@ -18,7 +18,7 @@ EXPOSE 5000
 CMD ["python", "app.py"]
 ```
 
-## Common Instructions
+## 2. Common Instructions
 
 | Instruction | Description |
 |------------|-------------|
@@ -33,11 +33,11 @@ CMD ["python", "app.py"]
 | `ENTRYPOINT` | Main executable |
 | `USER` | Run as specific user |
 
-## CMD vs ENTRYPOINT vs ARG
+## 3. CMD vs ENTRYPOINT vs ARG
 
 These three instructions serve different purposes:
 
-### ARG
+### 3.1 ARG
 
 `ARG` defines variables that are available **only during image build time**.
 
@@ -53,11 +53,12 @@ docker build --build-arg APP_VERSION=2.0 -t my-app .
 ```
 
 **Key points**
+
 - Available only while building the image.
 - Not available inside the running container unless copied to `ENV`.
 - Useful for image versions, build options, and environment-specific builds.
 
-### CMD
+### 3.2 CMD
 
 `CMD` provides the **default command** that runs when a container starts.
 
@@ -68,15 +69,17 @@ CMD ["python", "app.py"]
 It can be overridden at runtime:
 
 ```bash
+docker run <image> <command>
 docker run my-app python test.py
 ```
 
 **Key points**
+
 - Defines default behavior.
 - Easy to override.
 - Typically used for application startup commands.
 
-### ENTRYPOINT
+### 3.3 ENTRYPOINT
 
 `ENTRYPOINT` defines the **main executable** for the container.
 
@@ -110,11 +113,12 @@ python test.py
 ```
 
 **Key points**
+
 - Makes the container behave like a dedicated executable.
-- Runtime arguments are appended to the entrypoint.
+- Runtime arguments **replace `CMD`** (if defined) and are **appended to `ENTRYPOINT`**. In the example above, `app.py` is dropped and `test.py` takes its place, while `python` stays.
 - Harder to override (requires `--entrypoint`).
 
-### Quick Comparison
+### 3.4 Quick Comparison
 
 | Feature | ARG | CMD | ENTRYPOINT |
 |---------|-----|-----|------------|
@@ -134,9 +138,9 @@ CMD ["app.py"]
 
 This provides sensible defaults while allowing runtime customization.
 
-## Build & Run
+## 4. Build & Run
 
-### Building an Image
+### 4.1 Building an Image
 
 The `docker build` command reads the Dockerfile and creates a Docker Image. The `.` at the end specifies the **build context** (the current directory), which contains the Dockerfile and application files.
 
@@ -163,7 +167,7 @@ REPOSITORY   TAG       IMAGE ID
 my-app       latest    a1b2c3d4e5f6
 ```
 
-### Using Tags
+### 4.2 Using Tags
 
 Tags help identify different versions of an image.
 
@@ -178,7 +182,9 @@ View specific images:
 docker images my-app
 ```
 
-### Using Build Arguments
+> **Note:** `:latest` is a moving target — it points to whatever was built/pushed most recently, so pin explicit tags (e.g. `v1.0`) for reproducible builds.
+
+### 4.3 Using Build Arguments
 
 If the Dockerfile contains `ARG` instructions, values can be supplied during build time.
 
@@ -198,7 +204,7 @@ docker build \
 
 Build arguments are available only during image creation and are not automatically persisted in the running container.
 
-### Running a Container
+### 4.4 Running a Container
 
 Start a container from the image:
 
@@ -212,7 +218,7 @@ Where:
 - `-p 5000:5000` → Maps host port `5000` to container port `5000`.
 - `my-app` → Image to run.
 
-### Running in Detached Mode
+### 4.5 Running in Detached Mode
 
 To run the container in the background:
 
@@ -225,7 +231,9 @@ Where:
 - `-d` → Detached (background) mode.
 - `--name` → Assigns a friendly container name.
 
-### Passing Environment Variables
+> **Note:** By default, `docker run` does not attach an interactive terminal (TTY) to the container. A shell such as `sh` exits immediately without it. Use `-it` for an interactive session, e.g. `docker run -it my-app sh`.
+
+### 4.6 Passing Environment Variables
 
 ```bash
 docker run \
@@ -234,7 +242,7 @@ docker run \
   my-app
 ```
 
-### Viewing Running Containers
+### 4.7 Viewing Running Containers
 
 ```bash
 docker ps
@@ -246,7 +254,7 @@ View all containers (including stopped ones):
 docker ps -a
 ```
 
-### Viewing Logs
+### 4.8 Viewing Logs
 
 ```bash
 docker logs my-app-container
@@ -258,7 +266,7 @@ Follow logs in real time:
 docker logs -f my-app-container
 ```
 
-### Stopping and Removing Containers
+### 4.9 Stopping and Removing Containers
 
 Stop a container:
 
@@ -272,13 +280,13 @@ Remove a container:
 docker rm my-app-container
 ```
 
-### Removing Images
+### 4.10 Removing Images
 
 ```bash
 docker rmi my-app:v1.0
 ```
 
-### Typical Workflow
+### 4.11 Typical Workflow
 
 ```bash
 # Build image
@@ -311,7 +319,7 @@ docker run
 Docker Container
 ```
 
-## Best Practices
+## 5. Best Practices
 
 - Use lightweight base images.
 - Combine `RUN` commands where possible.
@@ -322,10 +330,10 @@ Docker Container
 - Prefer exec-form syntax (`["executable", "param"]`) for `CMD` and `ENTRYPOINT`.
 - Keep images small and secure.
 
-## Output
+## 6. Output
 
 Dockerfile → Docker Image → Docker Container
 
-## References
+## 7. References
 
 - https://docs.docker.com/build/concepts/dockerfile/

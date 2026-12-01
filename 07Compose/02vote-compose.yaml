@@ -1,0 +1,33 @@
+# BASIC COMPOSE FILE
+services:
+  redis:
+    image: redis
+  db:
+    image: postgres:14
+  vote:
+    image: voting-app
+    ports:
+      - 5000:80
+  result:
+    image: result-app
+    ports:
+      - 5001:80
+  worker:  
+    image: worker
+
+# If you want to docker compose to run the build an image
+services:
+  redis:
+    image: redis
+  db:
+    image: postgres:14
+  vote:
+    build: ./vote  # Specify the location of directory that containes application code and dockerfile
+    ports:
+      - 5000:80
+  result:
+    build: ./result
+    ports:
+      - 5001:80
+  worker:  
+    build: ./worker

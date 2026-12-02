@@ -1,0 +1,27 @@
+services:
+  redis:
+    image: redis:7-alpine
+    networks: [back-end]
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    networks: [back-end]
+  vote:
+    build: ./VOTE
+    ports:
+      - 5000:5000
+    networks: [front-end, back-end]    
+  result:
+    build: ./RESULT
+    ports:
+      - 5001:80
+    networks: [front-end, back-end]
+  worker:  
+    build: ./WORK
+    networks: [back-end]
+networks:
+  front-end:
+  back-end:

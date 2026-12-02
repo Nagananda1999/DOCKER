@@ -1,0 +1,101 @@
+@import url(//fonts.googleapis.com/css?family=Open+Sans:400,700,600);
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #F7F8F9;
+  height: 100vh;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body {
+  opacity: 0;
+  transition: opacity 500ms ease-in;
+}
+
+#background-stats {
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+
+#background-stats div {
+  transition: width 400ms ease-in-out;
+  display: inline-block;
+  margin-bottom: -4px;
+  width: 50%;
+  height: 100%;
+}
+
+#background-stats-1 {
+  background-color: #1aaaf8;
+}
+
+#background-stats-2 {
+  background-color: #00cbca;
+}
+
+#content-container {
+  z-index: 2;
+  position: relative;
+  margin: 0 auto;
+  display: table;
+  padding: 10px;
+  max-width: 940px;
+  height: 100%;
+}
+
+#content-container-center {
+  display: table-cell;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#choice {
+  line-height: 1.3em;
+  display: block;
+  font-size: 3em;
+}
+
+#choice .choice {
+  display: inline-block;
+  color: white;
+  min-width: 250px;
+}
+
+#choice .choice .label {
+  font-size: 0.6em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#choice .choice .stat {
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+#choice .divider {
+  display: inline-block;
+  width: 1px;
+  height: 100px;
+  margin: 0 30px;
+  background-color: rgba(255, 255, 255, 0.6);
+  vertical-align: middle;
+}
+
+#result {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  text-align: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+}

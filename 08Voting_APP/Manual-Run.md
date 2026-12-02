@@ -35,3 +35,13 @@ docker build -t worker .
 
 docker run -d --name=worker --network=VOTE worker
 ```
+
+### 5. Build and run Result-App
+
+```bash
+docker build -t result-app .
+
+docker run -d --name result --network=VOTE -p 5001:80 result-app
+```
+
+> Open: http://localhost:5001

@@ -1,0 +1,7 @@
+services:
+  redis:
+    image: 'redis:alpine'
+  clickcounter:
+    image: 'kodekloud/click-counter'
+    ports:
+      - '8085:5000'
